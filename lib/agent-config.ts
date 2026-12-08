@@ -1,5 +1,10 @@
 import type { ScenarioConfig } from '../types/agent-config';
-import { CONVERSATION_RULES, CONVERSATION_BOUNDARY, getConversationContext } from './prompt-context';
+import {
+  CONVERSATION_RULES,
+  CONVERSATION_BOUNDARY,
+  SANDBOX_TOOL_BOUNDARY,
+  getConversationContext,
+} from './prompt-context';
 import { SCENARIO_KNOWLEDGE, getScenarioKnowledge } from './scenario-knowledge';
 
 export const config: ScenarioConfig = {
@@ -13,14 +18,24 @@ export const config: ScenarioConfig = {
 
 export function getScenarioConfig(): ScenarioConfig { return config; }
 
-export function getScenarioPrompt(_scenarioId?: string, ..._inactiveOptions: unknown[]): string {
+export function getScenarioPrompt(
+  _scenarioId?: string,
+  options?: { toolsEnabled?: boolean } | unknown,
+): string {
+  const toolsEnabled =
+    typeof options === 'object' &&
+    options !== null &&
+    'toolsEnabled' in options &&
+    (options as { toolsEnabled?: boolean }).toolsEnabled === true;
+
   return [
     'You are the ' + config.role + '.',
-    '# Goal and conversation flow', config.workflow,
+    '# Goal and conversation flow', toolsEnabled ? 'Help the guardian compare the configured basketball classes using the Sandbox tools and browser intake workflow below.' : config.workflow,
     '# Conversation quality', CONVERSATION_RULES,
     getConversationContext(SCENARIO_KNOWLEDGE.timeZone),
     '# Configured fictional demo reference (not live business records)', JSON.stringify(getScenarioKnowledge()),
-    '# Safety and truthfulness rules', config.guardrails,
-    '# First-version boundary', CONVERSATION_BOUNDARY,
+    '# Safety and truthfulness rules', toolsEnabled ? 'Use synthetic records only. Keep names, contact details, payment data, and health information out of voice and transcripts. Report enrollment only after a successful Sandbox tool result.' : config.guardrails,
+    toolsEnabled ? '# Sandbox tool boundary' : '# First-version boundary',
+    toolsEnabled ? SANDBOX_TOOL_BOUNDARY : CONVERSATION_BOUNDARY,
   ].join('\n\n');
 }

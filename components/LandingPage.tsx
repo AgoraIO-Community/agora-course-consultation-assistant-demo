@@ -1,5 +1,7 @@
 'use client';
 
+import { ensureWorkspaceSession } from '@/lib/workspace-client';
+
 import { useState, useRef, Suspense, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { ScenarioIdentity } from './ScenarioIdentity';
@@ -26,6 +28,7 @@ import {
   QuickstartPreCallCard,
 } from './QuickstartPreCallCard';
 import { ConversationWorkspace } from './ConversationWorkspace';
+import { TrialWorkspace } from './TrialWorkspace';
 
 // Dynamically import the ConversationComponent with ssr disabled
 const ConversationComponent = dynamic(() => import('./ConversationComponent'), {
@@ -130,6 +133,7 @@ export default function LandingPage() {
     setAgentJoinError(false);
 
     try {
+      await ensureWorkspaceSession();
       // 1. Fetch RTC token + channel
       // console.log('Fetching Agora token...');
       const agoraResponse = await fetch('/api/generate-agora-token');
@@ -455,6 +459,9 @@ export default function LandingPage() {
           </p>
         )}
       </ConversationWorkspace>
+      <section className="demo-business" aria-label="Trial class schedule and enrollment">
+        <TrialWorkspace active={showConversation} />
+      </section>
       <ScenarioInspector
         scenario={scenario}
         snapshot={inspection}

@@ -981,3 +981,322 @@ button:disabled {
     gap: 4px;
   }
 }
+
+/* Basketball trial sandbox schedule, intake review, and receipts. */
+.trial-workspace {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 24px;
+}
+.trial-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.trial-sandbox-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 18px;
+  margin-bottom: 10px;
+}
+.trial-header h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.trial-subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--muted-foreground);
+}
+.trial-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.trial-age-field {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+}
+.trial-age-field input {
+  width: 120px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--input);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.trial-day-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trial-alert {
+  max-width: 780px;
+}
+.trial-alternatives {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  display: grid;
+  gap: 12px;
+}
+.trial-alternatives p {
+  font-size: 13px;
+  line-height: 20px;
+}
+.trial-alternative-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+.trial-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  align-content: space-between;
+}
+.trial-card-selected {
+  border-color: var(--ring);
+}
+.trial-card-full {
+  opacity: 0.72;
+}
+.trial-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.trial-day {
+  display: block;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.trial-card-top h3 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.trial-seat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.trial-seat-full {
+  color: var(--destructive);
+}
+.trial-card-meta {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 19px;
+}
+.trial-card-meta dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted-foreground);
+}
+.trial-card-meta dd {
+  margin-top: 2px;
+  color: var(--foreground);
+}
+.trial-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.trial-full-note {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.trial-intake-card,
+.trial-review-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  max-width: 780px;
+}
+.trial-intake-header h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.trial-intake-header p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+}
+.trial-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.trial-form-grid label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+}
+.trial-form-grid input {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--input);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+}
+.trial-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--foreground);
+  cursor: pointer;
+}
+.trial-checkbox input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.trial-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.trial-review-list {
+  display: grid;
+  gap: 10px;
+}
+.trial-review-list > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 20px;
+}
+.trial-review-list dt {
+  color: var(--muted-foreground);
+}
+.trial-receipts {
+  display: grid;
+  gap: 14px;
+}
+.trial-receipts h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.trial-receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.trial-receipt-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+}
+.trial-receipt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.trial-receipt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--primary);
+}
+.trial-receipt-fee {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.trial-receipt-card h4 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.trial-receipt-time,
+.trial-receipt-venue,
+.trial-receipt-note,
+.trial-receipt-followup {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+}
+.trial-checklist {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.trial-checklist ul {
+  margin: 0;
+  padding-left: 18px;
+}
+@media (max-width: 600px) {
+  .trial-review-list > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
