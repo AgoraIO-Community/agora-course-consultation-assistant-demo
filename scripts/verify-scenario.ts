@@ -11,6 +11,8 @@ assert.match(getScenarioPrompt(), /# Goal and conversation flow/);
 assert.match(getScenarioPrompt(), /# First-version boundary/);
 assert.match(getScenarioPrompt(), /No business data lookup/);
 assert.doesNotMatch(getScenarioPrompt(), /AG-100[123]|patient-alex|AST-R3001|travelerKey|participantId/);
+assert.match(getScenarioPrompt(config.id, { toolsEnabled: true }), /# Sandbox tool boundary/);
+assert.doesNotMatch(getScenarioPrompt(config.id, { toolsEnabled: true }), /participantId/);
 console.log('Scenario conversation contract passed: ' + config.id);
 
 // Calendar regressions: U.S. dates can differ from UTC and offsets change with DST.

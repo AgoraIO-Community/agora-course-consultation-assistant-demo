@@ -27,7 +27,7 @@ const questions = [
   },
   {
     "question": "Can I enroll my child?",
-    "answer": "For ages 8–12, you can choose a configured future session and confirm a simulated enrollment after reviewing the date, time, venue and total. Initial demo counts are six seats on Saturdays and four on Sundays. No real seat, submitted application, payment or saved enrollment is involved."
+    "answer": "For ages 8–12, choose an available class and enter synthetic player and guardian details in the form. Review the date, venue and total, then confirm to save a Sandbox enrollment. The receipt appears in the workspace."
   },
   {
     "question": "What should we bring?",
@@ -35,7 +35,7 @@ const questions = [
   },
   {
     "question": "Can I change what I said?",
-    "answer": "Yes. Tell the assistant which detail to correct, ask it to repeat or clarify an answer, or request a verbal recap. Details are used within the current conversation; this demo does not save business results or remember them across sessions."
+    "answer": "Yes. Tell the assistant which detail to correct, ask it to repeat or clarify an answer, or request a verbal recap. Review and update the current draft in the Sandbox workspace. Saved receipts remain available in the same browser session."
   },
   {
     "question": "What if my microphone does not work?",

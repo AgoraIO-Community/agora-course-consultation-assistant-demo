@@ -4,6 +4,8 @@
 
 A voice AI course consultation demo built with Agora and Next.js. Discuss a fictional youth basketball trial, ask about a child's needs, and walk through a simulated enrollment.
 
+Explore a fictional Austin basketball trial for ages 8–12. Choose an eligible session, enter synthetic player and guardian details in the intake form, then review and confirm to receive a Sandbox enrollment receipt.
+
 **[Try the live demo →](https://agora-course-consultation-assistant.vercel.app)**
 
 **[Explore more voice AI demos on Agora Recipes →](https://recipes.agora.io/)**
@@ -16,6 +18,10 @@ A voice AI course consultation demo built with Agora and Next.js. Discuss a fict
 
 <!-- Recipes URL: add the published Agora Recipes page URL here. -->
 <!-- Video placement: add a linked cover image here once the actual demo video is ready. Show a parent asking about a beginner trial, reviewing a future session and price, and choosing whether to simulate enrollment. Use a descriptive alt and public video URL. Verify playback or fallback links on GitHub and Recipes. -->
+
+## Sandbox workflow
+
+Use Node.js 24 and pnpm 9.15.9. Set `SCENARIO_DB_PATH` to a writable persistent volume path when deploying durable Sandbox records. Set `SCENARIO_TOOL_BASE_URL` to a reachable HTTPS origin serving the same workspace state for hosted agent tools. Local HTTP still supports form actions. Docker users can mount a volume at `/app/.scenario-data`. Vercel’s ephemeral filesystem does not provide durable SQLite storage.
 
 <a id="what-you-can-do"></a>
 
@@ -120,7 +126,7 @@ flowchart TB
   Reference[Bundled scenario reference] -->|Prompt context| Server
 ```
 
-Next.js issues browser tokens and supplies the scenario instructions when starting the Agora Agent. Conversation behavior is prompt-driven; no live business system is connected. See [ARCHITECTURE.md](ARCHITECTURE.md) for details.
+Next.js issues the browser tokens and manages Agent startup. The workspace and signed voice tools use the same SQLite Sandbox state. See [ARCHITECTURE.md](ARCHITECTURE.md) for details.
 
 <a id="faq-and-limitations"></a>
 
@@ -132,7 +138,7 @@ No. You can try the consultation and simulated enrollment using the included cou
 
 ### What should I say to try enrolling?
 
-Start with your child’s age and basketball experience, then ask about the price, preparation, and available demo sessions. Try “My child is nine and has never played basketball. What is the trial like?” A simulated confirmation does not reserve a real seat or require legal names and contact details.
+Start with your child’s age and basketball experience, then ask about the price, preparation, and available demo sessions. Try “My child is nine and has never played basketball. What is the trial like?” Enter synthetic names and contact information in the browser form to save a Sandbox receipt.
 
 ### Why was my trial request declined?
 
@@ -150,7 +156,7 @@ Yes. Open Inspector and select **Export session evidence** to download the curre
 
 ### How do I make this demo more realistic?
 
-Connect your own knowledge base and business services using [RAG](https://docs.agora.io/en/ai/build/custom-model-integration/custom-llm), [tool calling](https://docs.agora.io/en/ai/build/tools/custom-tools), or [MCP](https://docs.agora.io/en/ai/build/tools/mcp-tools). When adding tools, set `advancedFeatures.enable_tools` to `true` in [Agent setup](app/api/invite-agent/route.ts).
+Connect your own knowledge base and business services using [RAG](https://docs.agora.io/en/ai/build/custom-model-integration/custom-llm), [tool calling](https://docs.agora.io/en/ai/build/tools/custom-tools), or [MCP](https://docs.agora.io/en/ai/build/tools/mcp-tools). [Agent setup](app/api/invite-agent/route.ts) enables the scenario tool set when an HTTPS callback origin is available.
 
 ### How do I adapt this demo to my own use case?
 

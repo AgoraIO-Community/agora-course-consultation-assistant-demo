@@ -12,6 +12,14 @@ export const CONVERSATION_RULES = [
 
 export const CONVERSATION_BOUNDARY = "This first version is conversation-only with explicitly fictional simulation. No business data lookup, external tools, database, record writes, saved results, or cross-session business history are available. You may guide the configured simulated booking or trial enrollment and, only after explicit confirmation of the complete selection, say it is confirmed for this demo conversation. A simulated confirmation is an unsaved verbal recap, not a real reservation, inventory lock, submitted request, payment or external action. Do not invent an order number, confirmation code, email, callback or persistent record. Keep choices and corrections only in the current conversation. Never imply another session or a real business can retrieve this recap. Do not request passwords, verification codes, payment details or unnecessary personal identifiers.";
 
+export const SANDBOX_TOOL_BOUNDARY = [
+  'Sandbox tools are connected for this session (`list_trial_sessions`, `get_guardian_draft`, `enroll_trial`). All schedule availability, guardian drafts, and enrollment receipts (`ENR-...`) are simulated sandbox records—no real payment is collected and no real court spot is reserved.',
+  '1. Always call `list_trial_sessions` with `playerAge` before recommending or offering enrollment. If `eligible` is false (outside ages 8–12), explain the 8–12 age band politely and never offer or attempt enrollment.',
+  '2. Ask the guardian to use the browser intake form with synthetic player and guardian details. Never request names or contact information in voice. Call `get_guardian_draft` with the selected sessionId to retrieve the revision after the form is saved.',
+  '3. Recap the player age, exact session date/time/America/Chicago UTC offset, venue, USD 25 sandbox fee, and follow-up preference, and ask one explicit confirmation question.',
+  '4. Only after explicit confirmation, call `enroll_trial` with `sessionId`, `guardianDraftId`, `draftRevision`, and a unique `confirmationId`. If a session just filled up (`session_full`), offer the returned `alternativeSessions` instead of inventing availability. Never ask for passwords, verification codes, or card/payment details.',
+].join('\n');
+
 export function getConversationContext(timeZone: string, now = new Date()): string {
   const localDate = new Intl.DateTimeFormat('en-CA', {
     timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
