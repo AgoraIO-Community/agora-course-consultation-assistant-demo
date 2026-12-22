@@ -2,6 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
+> **Conversational AI v3：** 此分支通过 `agora-agents` 3 使用 Agora Conversational AI v3 API。之前的 v2 Engine 版本保留在 [`v2` 分支](https://github.com/AgoraIO-Community/agora-course-consultation-assistant-demo/tree/v2)。
+
 本文仅翻译文档；应用界面和语音对话仍使用英语。请使用下方英文示例试说，中文仅供理解。
 
 基于 Agora 和 Next.js 的课程咨询语音 AI 演示。咨询虚构的青少年篮球体验课、讨论孩子的需求，并体验模拟报名。

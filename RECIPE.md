@@ -17,7 +17,7 @@ Ask for a verbal recap before ending. Only the current page retains the transcri
 
 The browser uses Agora RTC for audio and RTM for transcript and Agent events. Next.js only signs credentials and starts/stops the managed Agent. No business session, data API, local file store or persistent application database is required. Native Node.js, Docker and a Next.js-compatible serverless deployment use the same conversation flow. Actual hosted voice acceptance remains a separate check.
 
-Next.js 16, React 19, TypeScript, agora-agents, Agora RTC/RTM and the adopted agent-ui components provide the existing voice lifecycle.
+Next.js 16, React 19, TypeScript, agora-agents 3 (Conversational AI v3 API), Agora RTC/RTM and the adopted agent-ui components provide the existing voice lifecycle.
 
 ## 4. Prerequisites & Configuration
 

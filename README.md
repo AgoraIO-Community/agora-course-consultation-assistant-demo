@@ -2,6 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
+> **Conversational AI v3:** this branch uses the Agora Conversational AI v3 API through `agora-agents` 3. The previous v2 Engine version stays on the [`v2` branch](https://github.com/AgoraIO-Community/agora-course-consultation-assistant-demo/tree/v2).
+
 A voice AI course consultation demo built with Agora and Next.js. Discuss a fictional youth basketball trial, ask about a child's needs, and walk through a simulated enrollment.
 
 **[Try the live demo →](https://agora-course-consultation-assistant.vercel.app)**
